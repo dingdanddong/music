@@ -11,9 +11,9 @@ st.title("뮤직 비트 & 가사 영상 생성기")
 st.caption("음원 영상의 오디오 + 커버 영상/이미지 + 비트 막대그래프 + AI 가사 싱크")
 
 
-@st.cache_resource(show_spinner="Whisper AI 모델 불러오는 중...")
-def get_model(size: str):
-    return load_whisper_model(size)
+@st.cache_resource(show_spinner="Whisper AI 모델(small) 불러오는 중...")
+def get_model():
+    return load_whisper_model("small")
 
 
 col1, col2 = st.columns(2)
@@ -34,13 +34,12 @@ lyrics_text = st.text_area(
     placeholder="첫 번째 가사\n두 번째 가사\n세 번째 가사",
 )
 
-opt1, opt2, opt3 = st.columns(3)
+opt1, opt2 = st.columns(2)
 aspect_label = opt1.selectbox(
     "출력 비율 (Safe Zone)",
     ["9:16 (릴스/쇼츠)", "16:9 (유튜브)", "원본 비율 유지"],
 )
-model_size = opt2.selectbox("AI 싱크 모델 (Whisper)", ["base", "small", "tiny"])
-lang_label = opt3.selectbox("가사 언어", ["자동 감지", "한국어", "영어", "일본어"])
+lang_label = opt2.selectbox("가사 언어", ["자동 감지", "한국어", "영어", "일본어"])
 
 ASPECT_MAP = {"9:16 (릴스/쇼츠)": "9:16", "16:9 (유튜브)": "16:9", "원본 비율 유지": "original"}
 LANG_MAP = {"자동 감지": "auto", "한국어": "ko", "영어": "en", "일본어": "ja"}
@@ -57,7 +56,7 @@ if st.button("생성", type="primary", use_container_width=True):
             status.text(msg)
 
         try:
-            model = get_model(model_size) if lyrics_text.strip() else None
+            model = get_model() if lyrics_text.strip() else None
             with tempfile.TemporaryDirectory() as tmp:
                 audio_path = os.path.join(tmp, f"audio{Path(audio_file.name).suffix or '.mp4'}")
                 cover_path = os.path.join(tmp, f"cover{Path(cover_file.name).suffix or '.png'}")
@@ -75,7 +74,7 @@ if st.button("생성", type="primary", use_container_width=True):
                     output_path=out_path,
                     aspect_mode=ASPECT_MAP[aspect_label],
                     model=model,
-                    model_size=model_size,
+                    model_size="small",
                     language=LANG_MAP[lang_label],
                     on_status=on_status,
                 )

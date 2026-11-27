@@ -419,7 +419,7 @@ def _draw_bars(layer: Image.Image, bars: np.ndarray, layout: dict, palette: dict
         draw.rounded_rectangle([bx0, by0, bx1, bottom_y], radius=radius, fill=bar_fill)
 
 
-def load_whisper_model(model_size: str = "base"):
+def load_whisper_model(model_size: str = "small"):
     return stable_whisper.load_model(model_size)
 
 
@@ -430,7 +430,7 @@ def generate_music_video(
     output_path: str,
     aspect_mode: str = "9:16",
     model=None,
-    model_size: str = "base",
+    model_size: str = "small",
     language: str = "auto",
     on_status: Callable[[str, float], None] | None = None,
 ) -> dict:

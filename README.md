@@ -30,4 +30,4 @@ pip install -r requirements.txt
 ```bash
 streamlit run app.py
 ```
-> 최초 실행 시 선택한 Whisper 모델(`base` 약 140MB)이 자동으로 다운로드됩니다.
+> 최초 실행 시 Whisper `small` 모델(약 460MB)이 자동으로 다운로드됩니다.
