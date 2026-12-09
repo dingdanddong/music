@@ -90,27 +90,28 @@ def get_layout(w: int, h: int) -> dict:
     """Compute platform Safe Zone geometry avoiding Reels/Shorts & YouTube UI banners."""
     portrait = h > w
     if portrait:
-        # 9:16 Reels/Shorts: avoid top ~14%, bottom ~25% caption/audio bar, right ~14% action icons
+        # 9:16 Reels/Shorts (1080x1920 -> 64px / 45px): avoid top ~14%, bottom ~25%, right ~14%
         margin_x = int(w * 0.14)
         safe_w = w - 2 * margin_x
         bar_w = int(safe_w * 0.88)
-        bar_bottom = int(h * 0.635)
         bar_max_h = int(h * 0.068)
-        curr_y = int(h * 0.672)
-        next_y = int(h * 0.716)
-        curr_size = max(24, int(safe_w * 0.056))
+        curr_size = max(28, round(safe_w * 0.0823))
+        next_size = max(20, int(curr_size * 0.71))
+        next_y = int(h * 0.730 - next_size * 0.60)
+        curr_y = int(next_y - (curr_size * 0.62 + next_size * 0.62 + h * 0.012))
+        bar_bottom = int(curr_y - curr_size * 0.68 - h * 0.016)
     else:
-        # 16:9 YouTube / landscape: avoid bottom ~18% player controls & banner
+        # 16:9 YouTube (1920x1080 -> 68px / 48px): avoid bottom ~18% player controls & banner
         margin_x = int(w * 0.10)
         safe_w = w - 2 * margin_x
         bar_w = int(safe_w * 0.45)
-        bar_bottom = int(h * 0.680)
         bar_max_h = int(h * 0.085)
-        curr_y = int(h * 0.725)
-        next_y = int(h * 0.772)
-        curr_size = max(26, int(h * 0.044))
+        curr_size = max(30, round(h * 0.063))
+        next_size = max(20, int(curr_size * 0.71))
+        next_y = int(h * 0.805 - next_size * 0.65)
+        curr_y = int(next_y - (curr_size * 0.62 + next_size * 0.62 + h * 0.015))
+        bar_bottom = int(curr_y - curr_size * 0.68 - h * 0.020)
 
-    next_size = max(18, int(curr_size * 0.72))
     roi_x0 = max(0, margin_x - 16)
     roi_x1 = min(w, w - margin_x + 16)
     roi_y0 = max(0, bar_bottom - bar_max_h - 16)
